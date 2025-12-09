@@ -3,31 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShoreSquad</title>
+    <meta name="description" content="Organize beach cleanups with your crew using ShoreSquad - track locations, weather, and team members">
+    <title>ShoreSquad | Beach Cleanup Organizer</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
 </head>
 <body>
     <header>
-        <h1>Welcome to ShoreSquad!</h1>
-        <p>Rally your crew, track weather, and hit the next beach cleanup!</p>
+        <h1>🌊 ShoreSquad</h1>
+        <p>Organize beach cleanups with your crew</p>
+        <nav aria-label="Main navigation">
+            <a href="#map" aria-current="page">Map</a>
+            <a href="#weather">Weather</a>
+            <a href="#crew">Your Crew</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
+    
     <main>
-        <section id="map">
-            <h2>Find Your Beach Cleanup</h2>
-            <!-- Map integration will go here -->
+        <section id="map" aria-labelledby="map-heading">
+            <h2 id="map-heading">Find Cleanup Locations</h2>
+            <p>Discover and join beach cleanups near Pasir Ris Coastline</p>
+            <div class="card">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.09309180703!2d103.945574!3d1.381497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da3f1c8b8b8b8b%3A0x0!2zMS4zODE0OTcsIDEwMy45NTU1NzQ!5e0!3m2!1sen!2ssg!4v1234567890123!5m2!1sen!2ssg"
+                    width="100%"
+                    height="400"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    title="Beach Cleanup Locations Map"
+                    aria-label="Interactive map of beach cleanup locations"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
         </section>
-        <section id="weather">
-            <h2>Current Weather</h2>
-            <!-- Weather data will be displayed here -->
+        
+        <section id="weather" aria-labelledby="weather-heading">
+            <h2 id="weather-heading">Beach Conditions</h2>
+            <p>Current weather at cleanup location</p>
+            <div id="weather-container" class="card">
+                <!-- Weather data loaded dynamically -->
+            </div>
         </section>
-        <section id="crew">
-            <h2>Your Crew</h2>
-            <!-- Social features and crew management will go here -->
+        
+        <section id="crew" aria-labelledby="crew-heading">
+            <h2 id="crew-heading">Your Cleanup Crew</h2>
+            <p>Manage your team members</p>
+            <div class="card">
+                <form id="crew-form">
+                    <label for="crew-name">Add Team Member:</label>
+                    <input type="text" id="crew-name" placeholder="Enter member's name" required aria-required="true">
+                    <button type="submit" class="button">Add Member</button>
+                </form>
+                <div class="crew-list-container">
+                    <ul id="crew-list" aria-label="Team members list">
+                        <!-- Crew members loaded dynamically -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact Us</h2>
+            <p>Have questions? Get in touch with our team</p>
+            <form id="contact-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required aria-required="true">
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required aria-required="true">
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required aria-required="true"></textarea>
+                
+                <button type="submit" class="button">Send Message</button>
+            </form>
         </section>
     </main>
+    
     <footer>
-        <p>&copy; 2023 ShoreSquad. All rights reserved.</p>
+        <p>&copy; 2025 ShoreSquad | Making our shores cleaner together</p>
+        <p>🌱 Join the movement for plastic-free oceans</p>
     </footer>
+    
     <script src="js/app.js"></script>
 </body>
 </html>
